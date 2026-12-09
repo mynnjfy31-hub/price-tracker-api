@@ -1,0 +1,19 @@
+import requests
+
+BASE_URL = "http://127.0.0.1:5000"
+
+print("--- 1. Checking if server is running ---")
+res = requests.get(BASE_URL + "/")
+print(res.text)
+
+print("\n--- 2. Tracking a real product (Books to Scrape) ---")
+# ما لینک یه کتاب رو از سایت تستی می‌فرستیم
+test_url = "http://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html"
+res = requests.post(BASE_URL + "/track", json={"url": test_url})
+print("Status Code:", res.status_code)
+print("Response:", res.text)
+
+print("\n--- 3. Viewing History for Product ID 1 ---")
+res = requests.get(BASE_URL + "/history/1")
+print("Status Code:", res.status_code)
+print("Response:", res.text)
